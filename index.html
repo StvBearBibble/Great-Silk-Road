@@ -1,0 +1,15 @@
+<!doctype html>
+<html>
+<body>
+  <h1>My Caravan</h1>
+  <p>Gold: <span id="gold">0</span></p>
+  <button onclick="trade()">Trade</button>
+  <script>
+    let gold = 0;
+    function trade() {
+      gold = gold + 5;
+      document.getElementById("gold").textContent = gold;
+    }
+  </script>
+</body>
+</html>
