@@ -1,15 +1,39 @@
 <!doctype html>
 <html>
-<body>
-  <h1>My Caravan</h1>
-  <p>Gold: <span id="gold">0</span></p>
-  <button onclick="trade()">Trade</button>
+<body style="font-family:Georgia;text-align:center;background:#f4e4c1">
+  <h1>Great Silk Road</h1>
+  <p>City: <b id="city">Chang'an</b> | Gold: <b id="gold">100</b> | Silk: <b id="silk">0</b></p>
+  <p>Silk price here: <b id="price">10</b></p>
+  <button onclick="buy()">Buy silk</button>
+  <button onclick="sell()">Sell silk</button>
+  <button onclick="travel()">Travel to next city</button>
+  <p id="msg"></p>
   <script>
-    let gold = 0;
-    function trade() {
-      gold = gold + 5;
+    const cities = ["Chang'an", "Dunhuang", "Kashgar", "Samarkand"];
+    const prices = [10, 14, 20, 30];
+    let at = 0, gold = 100, silk = 0;
+
+    function show() {
+      document.getElementById("city").textContent = cities[at];
       document.getElementById("gold").textContent = gold;
+      document.getElementById("silk").textContent = silk;
+      document.getElementById("price").textContent = prices[at];
     }
+    function buy() {
+      if (gold >= prices[at]) { gold -= prices[at]; silk += 1; }
+      else { document.getElementById("msg").textContent = "Not enough gold!"; }
+      show();
+    }
+    function sell() {
+      if (silk > 0) { silk -= 1; gold += prices[at]; }
+      show();
+    }
+    function travel() {
+      at = (at + 1) % cities.length;
+      document.getElementById("msg").textContent = "You arrived in " + cities[at];
+      show();
+    }
+    show();
   </script>
 </body>
 </html>
